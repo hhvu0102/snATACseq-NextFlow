@@ -103,7 +103,7 @@ def library_and_readgroup_to_fastqs (library, readgroup) {
 process fastqc {
 
     publishDir "${params.results}/fastqc/before-trim"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     memory '4 GB'
     cpus 1
     time '24h'
@@ -128,7 +128,7 @@ process fastqc {
 process multiqc {
 
     publishDir "${params.results}/multiqc/before-trim"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     memory '4 GB'
     cpus 1
     time '5h'
@@ -198,7 +198,7 @@ process plot_whitelist_matching {
     memory '10 GB'
     cpus 1
     time '24h'
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     errorStrategy 'ignore'
 
     input:
@@ -283,7 +283,7 @@ process trim_chunked {
 process fastqc_post_trim {
 
     publishDir "${params.results}/fastqc/after-trim"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     memory '4 GB'
     cpus 1
     time '24h'
@@ -306,7 +306,7 @@ process fastqc_post_trim {
 process multiqc_post_trim {
 
     publishDir "${params.results}/multiqc/after-trim"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     memory '4 GB'
     cpus 1
     time '5h'
@@ -333,8 +333,8 @@ process bwa {
     maxRetries 1
     time '72h'
     tag "${library}-${readgroup}-${chunk}-${genome}"
-    container 'library://porchard/default/bwa:0.7.15'
-    label 'largemem'
+    container 'https://zenodo.org/records/25257281/files/porchard-default-bwa-0.7.15.img'
+    label 'standard'
 
     input:
     tuple val(library), val(genome), val(readgroup), val(chunk), path(fastq_1), path(fastq_2)
@@ -353,7 +353,7 @@ process merge_readgroups {
 
     time '24h'
     tag "${library} ${genome} ${chunk}"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     memory '4 GB'
     cpus 1
 
@@ -380,7 +380,7 @@ process mark_duplicates {
     time '24h'
     memory '50 GB'
     tag "${library} ${genome} ${chunk}"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     cpus 1
     label 'largemem'
 
@@ -403,7 +403,7 @@ process merge_chunked_marked_duplicates {
     publishDir "${params.results}/mark_duplicates"
     time '24h'
     tag "${library} ${genome}"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     memory '4 GB'
     cpus 1
 
@@ -431,7 +431,7 @@ process prune {
     errorStrategy 'retry'
     maxRetries 2
     tag "${library} ${genome}"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     cpus 1
 
     input:
@@ -452,7 +452,7 @@ process index_pruned {
     memory '3 GB'
     time '24h'
     tag "${library} ${genome}"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     cpus 1
 
     input:
@@ -497,7 +497,7 @@ process bamtobed {
 
     time '24h'
     tag "${library} ${genome}"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     memory '4 GB'
     cpus 1
 
@@ -522,7 +522,7 @@ process macs2 {
     memory { 25.GB * task.attempt }
     maxRetries 2
     errorStrategy 'retry'
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     cpus 1
     label 'largemem'
 
@@ -544,7 +544,7 @@ process blacklist_filter_peaks {
     publishDir "${params.results}/macs2"
     time '3h'
     tag "${library} ${genome}"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     memory '4 GB'
     cpus 1
 
@@ -569,7 +569,7 @@ process bigwig {
     time '24h'
     publishDir "${params.results}/bigwig"
     tag "${library} ${genome}"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     memory { 20.GB * task.attempt }
     maxRetries 2
     errorStrategy 'retry'
@@ -599,7 +599,7 @@ process plot_signal_at_tss {
     maxRetries 1
     memory { 10.GB * task.attempt }
     tag "${genome}"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     cpus 1
     time '24h'
 
@@ -664,7 +664,7 @@ process add_qc_metrics {
     publishDir "${params.results}/ataqv/single-nucleus"
     time '1h'
     tag "${library} ${genome}"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     memory "7 GB"
 
     input:
@@ -685,7 +685,7 @@ process plot_qc_metrics {
     publishDir "${params.results}/ataqv/single-nucleus"
     time '10h'
     tag "${library} ${genome}"
-    container 'library://porchard/default/dropkick:20220225'
+    container 'https://zenodo.org/records/25258168/files/porchard-default-dropkick-20220225.img'
     memory { 10.GB * task.attempt }
     maxRetries 1
     errorStrategy 'retry'
@@ -760,7 +760,7 @@ process get_peak_counts {
     memory { 75.GB * task.attempt }
     time '48h'
     tag "${library} ${genome}"
-    container 'library://porchard/default/general:20220107'
+    container 'https://zenodo.org/records/25258493/files/porchard-default-general-20220107.img'
     cpus 1
     label 'largemem'
     maxRetries 2
